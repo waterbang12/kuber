@@ -35,6 +35,17 @@ sudo -E bash kubeadm-two-node.sh verify
 kubectl get nodes -o wide
 ```
 
+## Example Deployment (nginx)
+
+Matches the [Kubernetes Deployments walkthrough](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/). On the control plane:
+
+```bash
+kubectl apply -f manifests/controllers/nginx-deployment.yaml
+kubectl get deployments
+kubectl rollout status deployment/nginx-deployment
+kubectl get pods --show-labels
+```
+
 ## Notes
 
 - If the script picks the wrong NIC, force it: `export NETWORK_INTERFACE=eth0`
